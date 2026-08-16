@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>idea2reel — Viral Reel & Short Video Director AI (Full-Stack MongoDB)</title>
+  <meta name="description" content="Turn any simple idea into a viral Instagram Reel script with AI follow-up questions, animated subtitles, beat markers, live phone simulator, and MongoDB database storage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-creator-vibrant">
+
+  <!-- Ambient Glowing Background Mesh -->
+  <div class="ambient-mesh">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo-area" onclick="showSection('heroInputSection')" style="cursor: pointer;">
+        <div class="logo-icon-vibrant">
+          <span class="logo-symbol">⚡</span>
+        </div>
+        <div class="logo-text">
+          <span class="brand-name">idea2reel <span class="badge-creator">FULL-STACK AI</span></span>
+          <span class="brand-tagline">Viral Script Director & MongoDB Reel Hub</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="db-status-pill" id="dbStatusPill" title="MongoDB Connection Status">
+          <span class="status-indicator-dot online"></span>
+          <span id="dbStatusText">MongoDB Active</span>
+        </div>
+        
+        <button id="navGalleryBtn" class="btn-gallery-nav" onclick="openGallerySection()" title="View Saved Reels Database">
+          <span class="btn-icon">🎬</span> Saved Reels <span class="badge-counter" id="savedCountBadge">0</span>
+        </button>
+
+        <button id="resetAppBtn" class="btn-new-reel" onclick="resetApp()" title="Create New Reel Blueprint">
+          <span class="btn-icon">✨</span> New Reel
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Application Wrapper -->
+  <main class="main-container">
+
+    <!-- STEP 1: HERO PROMPT SECTION -->
+    <section id="heroInputSection" class="studio-card hero-section">
+      <div class="hero-inner">
+        
+        <div class="hero-top-pill">
+          <span class="fire-icon">🔥</span>
+          <span>Next-Gen Creator Studio Copilot • MongoDB Powered</span>
+        </div>
+
+        <h1 class="hero-title">
+          Apna Idea Likhiye, <br>
+          <span class="gradient-text-vibrant">idea2reel Banayega Viral Masterpiece!</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Aap bas simple bhasha me likhiye jaise <strong>"mai dance kar ru so reel banao"</strong> — AI aapse music, theme aur thumbnail ke sawal puchega aur <strong>Animated Subtitles + Live Phone Simulator + MongoDB Save</strong> ke sath poora blueprint dega!
+        </p>
+
+        <!-- Dynamic Input Card -->
+        <div class="input-card-container">
+          <div class="prompt-main-box">
+            <div class="input-sparkle">🪄</div>
+            <textarea 
+              id="userPromptInput" 
+              placeholder="Jaise: 'mai dance kar ru so reel banao', 'gym transformation reel with phonk beat', 'goa sunset travel vlog'..." 
+              rows="2"
+            >Mai dance kar ru so reel banao bol</textarea>
+            <button id="startAiDirectorBtn" class="btn-magic-generate" onclick="handleStartDirector()">
+              <span>Start idea2reel AI</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+          </div>
+
+          <!-- Quick Idea Pills Grid -->
+          <div class="presets-section">
+            <span class="presets-title">⚡ Instant Viral Prompts:</span>
+            <div class="preset-chips-grid">
+              <button class="preset-btn" onclick="selectPresetPrompt('Mai dance kar ru so reel banao bollywood trend pe')">
+                <span class="p-icon">💃</span> Dance Reel (Trending Drop)
+              </button>
+              <button class="preset-btn" onclick="selectPresetPrompt('Gym workout & fitness transformation reel with hard beat')">
+                <span class="p-icon">💪</span> Gym Transformation (Phonk)
+              </button>
+              <button class="preset-btn" onclick="selectPresetPrompt('Goa aesthetic travel vlog with sunset and beach vibes')">
+                <span class="p-icon">🏖️</span> Goa Aesthetic Travel Vlog
+              </button>
+              <button class="preset-btn" onclick="selectPresetPrompt('GRWM outfit transition reel for party glam')">
+                <span class="p-icon">👗</span> GRWM Outfit Transition
+              </button>
+              <button class="preset-btn" onclick="selectPresetPrompt('Funny relatable Hindi comedy skit about salary day')">
+                <span class="p-icon">😂</span> Relatable Comedy Skit
+              </button>
+              <button class="preset-btn" onclick="selectPresetPrompt('Crisp ASMR street food cooking recipe reel')">
+                <span class="p-icon">🍔</span> Food / ASMR Sizzle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Live Stats Ticker -->
+        <div class="quick-stats-strip">
+          <div class="stat-pill"><span class="pill-dot"></span> <strong id="statTotalScripts">30,000+</strong> Scripts Generated</div>
+          <div class="stat-pill"><span class="pill-dot heart"></span> <strong id="statTotalLikes">110K+</strong> Community Likes</div>
+          <div class="stat-pill"><span class="pill-dot score"></span> <strong>99%</strong> Avg Viral Retention</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STEP 2: AI THINKING SCANNER SCREEN -->
+    <section id="aiThinkingSection" class="studio-card thinking-section hidden">
+      <div class="thinking-box">
+        <div class="pulse-visualizer">
+          <div class="visualizer-ring ring-1"></div>
+          <div class="visualizer-ring ring-2"></div>
+          <div class="visualizer-core">
+            <span class="core-icon">🎬</span>
+          </div>
+        </div>
+
+        <h2 id="thinkingTitle" class="thinking-heading">Analyzing Your Creative Concept...</h2>
+        <p id="thinkingSubtitle" class="thinking-sub">Detecting rhythm, choreography beats, and viral retention patterns...</p>
+
+        <div class="thinking-bar-track">
+          <div id="thinkingProgressBar" class="thinking-bar-fill"></div>
+        </div>
+
+        <div class="analyzed-bubble">
+          <span class="bubble-tag">Your Concept:</span>
+          <span id="displayUserPrompt" class="bubble-text">"mai dance kar ru so reel banao"</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: INTERACTIVE CLARIFICATION WIZARD -->
+    <section id="questionWizardSection" class="studio-card wizard-section hidden">
+      
+      <!-- Wizard Progress Header -->
+      <div class="wizard-top-bar">
+        <div class="stepper-indicator-row">
+          <div class="step-badge">AI DIRECTOR WIZARD</div>
+          <div class="stepper-pills">
+            <span class="step-pill active" id="stepPill1">1. Audio & Beat</span>
+            <span class="step-arrow">→</span>
+            <span class="step-pill" id="stepPill2">2. Visual Theme</span>
+            <span class="step-arrow">→</span>
+            <span class="step-pill" id="stepPill3">3. Cover / Thumbnail</span>
+            <span class="step-arrow">→</span>
+            <span class="step-pill" id="stepPill4">4. Duration & Pacing</span>
+          </div>
+        </div>
+
+        <h2 class="wizard-main-heading">Reel ko Super Viral banane ke 4 zaroori sawal:</h2>
+        <p class="wizard-main-sub">Neeche se smart option choose karein ya apna custom idea type karein.</p>
+      </div>
+
+      <!-- Questions Container -->
+      <div class="questions-deck">
+
+        <!-- QUESTION 1: AUDIO & MUSIC -->
+        <div class="q-slide" id="qCard1">
+          <div class="q-hero-row">
+            <div class="q-num-badge">01</div>
+            <div>
+              <span class="q-label-tag">🎵 Sound & Rhythm</span>
+              <h3 class="q-question-title">Konsa Music ya Song vibe lagana chahenge?</h3>
+            </div>
+          </div>
+          <div class="cards-select-grid" id="q1Options"></div>
+          <div class="custom-answer-wrapper">
+            <input type="text" id="q1CustomInput" placeholder="✍️ Ya apna pasandeeda song / track yahan type karein...">
+          </div>
+        </div>
+
+        <!-- QUESTION 2: VISUAL THEME -->
+        <div class="q-slide hidden" id="qCard2">
+          <div class="q-hero-row">
+            <div class="q-num-badge">02</div>
+            <div>
+              <span class="q-label-tag">🎨 Visual Aesthetic & Lighting</span>
+              <h3 class="q-question-title">Reel ka Visual Theme & Lighting kaisa hona chahiye?</h3>
+            </div>
+          </div>
+          <div class="cards-select-grid" id="q2Options"></div>
+          <div class="custom-answer-wrapper">
+            <input type="text" id="q2CustomInput" placeholder="✍️ Ya koi specific visual style / aesthetic type karein...">
+          </div>
+        </div>
+
+        <!-- QUESTION 3: COVER / THUMBNAIL -->
+        <div class="q-slide hidden" id="qCard3">
+          <div class="q-hero-row">
+            <div class="q-num-badge">03</div>
+            <div>
+              <span class="q-label-tag">🖼️ Cover Image & Thumbnail Hook</span>
+              <h3 class="q-question-title">Cover Page / First Frame me konsi photo ya pose lagayein?</h3>
+            </div>
+          </div>
+          <div class="cards-select-grid" id="q3Options"></div>
+          <div class="custom-answer-wrapper">
+            <input type="text" id="q3CustomInput" placeholder="✍️ Ya koi specific thumbnail idea type karein...">
+          </div>
+        </div>
+
+        <!-- QUESTION 4: DURATION & PACING -->
+        <div class="q-slide hidden" id="qCard4">
+          <div class="q-hero-row">
+            <div class="q-num-badge">04</div>
+            <div>
+              <span class="q-label-tag">⏱️ Duration & Cutting Pace</span>
+              <h3 class="q-question-title">Reel ki Duration aur Cutting Pace kitni rakhein?</h3>
+            </div>
+          </div>
+          <div class="cards-select-grid" id="q4Options"></div>
+          <div class="custom-answer-wrapper">
+            <input type="text" id="q4CustomInput" placeholder="✍️ Specific duration (e.g. 20s fast beat sync)...">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Wizard Navigation Bottom Bar -->
+      <div class="wizard-bottom-nav">
+        <button id="wizardBackBtn" class="btn-nav-back" onclick="handleWizardBack()" style="visibility: hidden;">
+          ← Previous
+        </button>
+        <div class="wizard-actions-right">
+          <button id="wizardSkipBtn" class="btn-nav-skip" onclick="handleWizardSkip()">Skip & Auto-Select Best</button>
+          <button id="wizardNextBtn" class="btn-nav-next" onclick="handleWizardNext()">
+            <span>Next Question</span> →
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- STEP 4: FINAL REEL MASTER BLUEPRINT + LIVE PHONE SIMULATOR -->
+    <section id="resultsSection" class="studio-card results-section hidden">
+      
+      <!-- Top Action Bar -->
+      <div class="results-top-bar">
+        <div class="results-title-box">
+          <div class="viral-badge-glow">
+            <span class="v-score">99%</span>
+            <span class="v-label">Viral Index</span>
+          </div>
+          <div>
+            <div class="blueprint-badge-row">
+              <span class="db-saved-tag" id="blueprintDbTag">
+                <span class="pulse-dot-green"></span> Saved to MongoDB: <code id="currentDocId">...</code>
+              </span>
+            </div>
+            <h2 id="blueprintTitle" class="results-heading">Dance Reel Master Blueprint</h2>
+            <p id="blueprintSubtitle" class="results-sub">Crafted for maximum watch time & engagement by idea2reel AI</p>
+          </div>
+        </div>
+
+        <div class="results-export-btns">
+          <button id="saveManualBtn" class="btn-export-saved" onclick="handleManualSave()">
+            💾 Save to DB
+          </button>
+          <button id="copyFullScriptBtn" class="btn-export-secondary" onclick="copyFullScript()">
+            📋 Copy Script
+          </button>
+          <button id="downloadScriptBtn" class="btn-export-primary" onclick="downloadScriptFile()">
+            📥 Export Production Sheet (.txt)
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Responsive Layout -->
+      <div class="blueprint-columns">
+
+        <!-- LEFT COLUMN: Storyboard, Hooks, Captions -->
+        <div class="col-blueprint-main">
+
+          <!-- Key Metrics -->
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="m-icon">🎵</span>
+              <div>
+                <span class="m-title">Audio Track</span>
+                <strong id="mAudioName" class="m-val">Trending Bollywood Beat</strong>
+              </div>
+            </div>
+            <div class="metric-box">
+              <span class="m-icon">🎨</span>
+              <div>
+                <span class="m-title">Theme</span>
+                <strong id="mThemeName" class="m-val">Golden Hour Glow</strong>
+              </div>
+            </div>
+            <div class="metric-box">
+              <span class="m-icon">⏱️</span>
+              <div>
+                <span class="m-title">Duration & Cuts</span>
+                <strong id="mDurationName" class="m-val">30s (7 Beat Cuts)</strong>
+              </div>
+            </div>
+            <div class="metric-box">
+              <span class="m-icon">⏰</span>
+              <div>
+                <span class="m-title">Best Post Time</span>
+                <strong id="mPostTime" class="m-val">6:30 PM - 8:45 PM IST</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Viral Hooks -->
+          <div class="card-module">
+            <div class="mod-header">
+              <span class="mod-pill hook">First 3-Second Retention</span>
+              <h3 class="mod-title">🎯 3 High-Retention Hook Lines</h3>
+            </div>
+            <div class="hooks-stack" id="viralHooksList"></div>
+          </div>
+
+          <!-- Shot-by-Shot Timeline Storyboard -->
+          <div class="card-module">
+            <div class="mod-header">
+              <span class="mod-pill director">Director Breakdown</span>
+              <h3 class="mod-title">🎬 Second-by-Second Shot Storyboard</h3>
+            </div>
+            <div class="timeline-stack" id="storyboardTimeline"></div>
+          </div>
+
+          <!-- Captions & Hashtags -->
+          <div class="card-module">
+            <div class="mod-header">
+              <span class="mod-pill caption">Ready to Post</span>
+              <h3 class="mod-title">✍️ Engaging Caption & 25+ Viral Hashtags</h3>
+              <button id="copyCaptionBtn" class="btn-mini-copy" onclick="copyCaption()">Copy Caption</button>
+            </div>
+            <div class="caption-wrapper">
+              <div id="captionContent" class="caption-text-body"></div>
+              <div class="hashtags-cloud" id="hashtagsList"></div>
+            </div>
+          </div>
+
+          <!-- Pro Creator Tips -->
+          <div class="card-module tips-module">
+            <div class="mod-header">
+              <span class="mod-pill pro">Algorithm Booster</span>
+              <h3 class="mod-title">💡 Secret Tips to Explode on Explore Page</h3>
+            </div>
+            <ul class="creator-tips-list">
+              <li><strong>Loop Secret:</strong> Match your final ending frame with Frame 1 to make viewers watch the reel 2x automatically!</li>
+              <li><strong>Snare Sync:</strong> Cut every video transition exactly on the drum snare (at 3.2s and 7.4s).</li>
+              <li><strong>Pinned Question:</strong> Pin a debate question in comments: <em>"Which transition was the cleanest? 1 or 2?"</em> to 4x comment engagement.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE PHONE SIMULATOR WITH WORD-BY-WORD ANIMATED SUBTITLES -->
+        <div class="col-simulator-sticky">
+          <div class="phone-sticky-card">
+            
+            <div class="sim-header-row">
+              <span class="sim-header-title">📱 Live Reel Simulator</span>
+              <span class="sim-live-indicator">● LIVE 9:16</span>
+            </div>
+
+            <!-- Realistic Modern iPhone Mockup -->
+            <div class="phone-device">
+              
+              <!-- Dynamic Island Notch -->
+              <div class="dynamic-island">
+                <span class="island-camera"></span>
+                <span class="island-lens"></span>
+              </div>
+
+              <!-- Phone Screen Viewport -->
+              <div class="phone-viewport" id="phoneScreen">
+                
+                <!-- Dynamic Live Photography Background with Ken Burns Motion -->
+                <div class="live-photo-bg" id="simulatedBg">
+                  <div class="video-overlay-gradient"></div>
+                </div>
+
+                <!-- 🌟 WORD-BY-WORD ANIMATED VIRAL SUBTITLES (Karaoke Highlight Style) -->
+                <div class="karaoke-subtitle-container" id="karaokeSubtitles">
+                  <div class="subtitle-badge-wrapper">
+                    <span class="sub-word active">🔥 WAIT</span>
+                    <span class="sub-word active">FOR</span>
+                    <span class="sub-word active">THE</span>
+                    <span class="sub-word highlight">DROP!</span>
+                  </div>
+                </div>
+
+                <!-- Instagram Right Action Rail -->
+                <div class="phone-actions-rail">
+                  <div class="rail-action-btn" id="simLikeBtn" onclick="toggleSimLike()">
+                    <div class="heart-icon-wrapper" id="simHeartWrapper">
+                      <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <span id="simLikeCount">48.2K</span>
+                  </div>
+                  <div class="rail-action-btn">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                    <span>1,850</span>
+                  </div>
+                  <div class="rail-action-btn">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    <span>12.4K</span>
+                  </div>
+                  <div class="rail-disc-rotating" id="simAudioDisc">
+                    <span class="disc-note">🎵</span>
+                  </div>
+                </div>
+
+                <!-- Phone Bottom User Profile & Music Bar -->
+                <div class="phone-bottom-meta">
+                  <div class="user-info-row">
+                    <div class="user-avatar-gradient">⚡</div>
+                    <span class="user-handle">@idea2reel_ai</span>
+                    <button class="btn-insta-follow">Follow</button>
+                  </div>
+                  <div class="sim-caption-preview" id="simCaptionPreview">
+                    <strong>@idea2reel_ai</strong> Kaisa laga yeh routine? 🔥 Dance on Tauba Tauba hit different... <span style="color:#0284c7;">more</span>
+                  </div>
+                  <div class="audio-ticker-row">
+                    <span class="music-icon-note">🎵</span>
+                    <div class="marquee-wrapper">
+                      <span class="ticker-text" id="simAudioTicker">Original Audio — Trending Beat • idea2reel AI</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Phone Simulation Playback Controls Bar -->
+              <div class="sim-controls-bar">
+                <button id="simPlayBtn" class="btn-sim-play" onclick="toggleSimPlayback()">
+                  <span id="simPlayIcon">▶</span>
+                </button>
+                <div class="sim-progress-track" onclick="handleSimSeek(event)">
+                  <div id="simProgressBarFill" class="sim-progress-fill"></div>
+                </div>
+                <div class="sim-timer-box">
+                  <span id="simCurrentTime">00:00</span> / <span id="simTotalTime">00:30</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STEP 5: SAVED REELS & COMMUNITY FEED GALLERY (FULL-STACK MONGODB VIEW) -->
+    <section id="gallerySection" class="studio-card gallery-section hidden">
+      
+      <!-- Gallery Top Header -->
+      <div class="gallery-header-row">
+        <div>
+          <div class="hero-top-pill gallery-pill">
+            <span class="fire-icon">📚</span>
+            <span>MongoDB Database Hub</span>
+          </div>
+          <h2 class="gallery-heading">Saved Reels & Community Feed</h2>
+          <p class="gallery-sub">Browse, search, like, or load any AI-scripted reel directly back into the live director simulator.</p>
+        </div>
+
+        <button class="btn-create-from-gallery" onclick="resetApp()">
+          <span>✨ Create New Reel</span>
+        </button>
+      </div>
+
+      <!-- Analytics Stats Summary Grid -->
+      <div class="analytics-stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrap bg-pink">🎬</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Saved Reels</span>
+            <strong class="stat-value" id="statsSavedCount">0</strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap bg-coral">❤️</div>
+          <div class="stat-info">
+            <span class="stat-label">Total Community Likes</span>
+            <strong class="stat-value" id="statsTotalLikes">0</strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap bg-cyan">🔥</div>
+          <div class="stat-info">
+            <span class="stat-label">Avg Viral Score</span>
+            <strong class="stat-value" id="statsAvgViral">99%</strong>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrap bg-purple">⚡</div>
+          <div class="stat-info">
+            <span class="stat-label">Database Storage</span>
+            <strong class="stat-value" id="statsStorageType">MongoDB</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls Bar -->
+      <div class="gallery-controls-bar">
+        
+        <!-- Search Input -->
+        <div class="gallery-search-box">
+          <span class="search-icon">🔍</span>
+          <input 
+            type="text" 
+            id="gallerySearchInput" 
+            placeholder="Search saved ideas, captions, audio, or hashtags..." 
+            oninput="handleGallerySearch(this.value)"
+          >
+          <button id="clearSearchBtn" class="btn-clear-search hidden" onclick="clearGallerySearch()">✕</button>
+        </div>
+
+        <!-- Sort Select -->
+        <div class="gallery-sort-box">
+          <span class="sort-label">Sort:</span>
+          <select id="gallerySortSelect" onchange="handleGallerySortChange(this.value)">
+            <option value="recent">⚡ Most Recent</option>
+            <option value="popular">🔥 Trending / Most Liked</option>
+            <option value="viral">🌟 Top Viral Score</option>
+            <option value="oldest">🕰️ Oldest</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="category-filter-row">
+        <button class="cat-filter-chip active" data-cat="all" onclick="filterGalleryCategory('all')">
+          <span>🌟 All Reels</span>
+        </button>
+        <button class="cat-filter-chip" data-cat="dance" onclick="filterGalleryCategory('dance')">
+          <span>💃 Dance</span>
+        </button>
+        <button class="cat-filter-chip" data-cat="gym" onclick="filterGalleryCategory('gym')">
+          <span>💪 Gym & Fitness</span>
+        </button>
+        <button class="cat-filter-chip" data-cat="travel" onclick="filterGalleryCategory('travel')">
+          <span>🏖️ Travel Vlog</span>
+        </button>
+        <button class="cat-filter-chip" data-cat="fashion" onclick="filterGalleryCategory('fashion')">
+          <span>👗 Fashion & GRWM</span>
+        </button>
+        <button class="cat-filter-chip" data-cat="comedy" onclick="filterGalleryCategory('comedy')">
+          <span>😂 Relatable Comedy</span>
+        </button>
+        <button class="cat-filter-chip" data-cat="food" onclick="filterGalleryCategory('food')">
+          <span>🍔 Food & ASMR</span>
+        </button>
+      </div>
+
+      <!-- Reels Feed Grid Container -->
+      <div id="galleryCardsGrid" class="gallery-cards-grid">
+        <!-- Dynamic Cards Loaded from MongoDB -->
+        <div class="gallery-loading-state">
+          <div class="spinner-dot"></div>
+          <span>Loading reels from database...</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Canvas Confetti Library for Celebrations -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Application Client Engine -->
+  <script src="script.js"></script>
+</body>
+</html>
